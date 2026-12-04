@@ -1,0 +1,10 @@
+# Plain static site (HTML + CSS + vanilla JS): no framework, no package
+# manager, no dependencies, so no Node version is needed.
+#
+# The app's page is named "My Expense Diary.html" and there is no index.html,
+# so the site root would 404. The build step copies the static files into
+# dist/ and adds an index.html copy of the page so it is served at "/".
+# The original filename is kept too, so that URL keeps working.
+[build]
+  command = "rm -rf dist && mkdir dist && cp app.js styles.css 'My Expense Diary.html' dist/ && cp 'My Expense Diary.html' dist/index.html"
+  publish = "dist"
